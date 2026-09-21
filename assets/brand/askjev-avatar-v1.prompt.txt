@@ -1,8 +1,0 @@
-Generated with the built-in image_gen tool.
-
-Use case: stylized-concept.
-Asset type: square X profile picture for ExampleBot, a playful AI bot that judges questions and arguments.
-Create one finished avatar: an original, charming little robot judge, close-up head and upper torso, with one raised eyebrow, curious asymmetrical eyes and a subtle cheeky smile. A small chunky wooden gavel held near its cheek conveys "let me judge that." Friendly, slightly mischievous, clever, funny rather than stern or authoritative. Simple rounded silhouette, expressive face dominates the image.
-Style: polished tactile 3D clay-toy illustration, soft matte surfaces, bold clean shapes, subtle studio shadows and lively restrained color contrast. Clean solid background. Make it distinctive and warm, not a generic corporate AI logo.
-Composition: centered, square 1:1, all key facial features and the small gavel comfortably within the central circular crop, generous safe margin around the head. Strong contrast and readability at 48 pixels. One character only.
-No text, letters, numbers, logos, watermark, UI, borders, collage, photorealistic person, or busy scenery.

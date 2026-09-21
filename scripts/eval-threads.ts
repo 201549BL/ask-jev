@@ -15,8 +15,7 @@ import { Fixtures } from './fixtures';
 import { localDatabase } from './local-db';
 
 const cases = process.argv.includes('--thin') ? thinCases : process.argv.includes('--generic') ? genericCases : originalCases;
-const noInstructions = process.argv.includes('--no-instructions');
-const selected = process.argv.slice(2).filter(arg => !['--generic', '--thin', '--no-instructions'].includes(arg));
+const selected = process.argv.slice(2).filter(arg => !['--generic', '--thin'].includes(arg));
 if (selected.some(id => !cases.some(c => c.id === id))) throw new Error('Unknown case ID');
 const settings = {
   ...JSON.parse(readFileSync('wrangler.jsonc', 'utf8')).vars,
@@ -57,14 +56,6 @@ try {
     const requests: JevRequest[] = [];
     const costs: { stage: string; microdollars: number }[] = [];
     const models = new Models(cfg, async (model, input) => {
-      // Experimental ablation at the model boundary; production request builder is unchanged.
-      if (noInstructions && model === cfg.jevModel) {
-        const questions = input.questions as Record<string, Record<string, unknown>>;
-        input = { ...input, questions: Object.fromEntries(Object.entries(questions).map(([id, question]) => {
-          const { instructions: _instructions, ...rest } = question;
-          return [id, { ...rest, instructions: "" }];
-        })) };
-      }
       const call = { model, input, response: undefined as unknown };
       calls.push(call);
       call.response = await run(model, input);
@@ -93,7 +84,7 @@ try {
     const record = await store.get(invocationId);
     const checkpoint = JSON.parse(record?.checkpoint_json ?? '{}');
     const ledger = (await database.db.prepare('SELECT stage,reserved,actual FROM spend WHERE invocation=?').bind(invocationId).all()).results;
-    const result = { experiment: noInstructions ? "jev-empty-instructions" : "default", scenario, invocationId, runAt: new Date().toISOString(), models: { preparation: cfg.preparationModel, evaluation: cfg.jevModel },
+    const result = { scenario, invocationId, runAt: new Date().toISOString(), models: { preparation: cfg.preparationModel, evaluation: cfg.jevModel },
       status: record?.status, failure: record?.failure, reply: record?.reply_text, reads: fixture.reads, checkpoint, requests, calls, costs, ledger };
     writeFileSync(`${output}/${scenario.id}.json`, JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify({ case: scenario.id, status: record?.status, failure: record?.failure,

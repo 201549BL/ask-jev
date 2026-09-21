@@ -1,7 +1,0 @@
-Generated with the built-in image generation tool.
-
-Use case: stylized-concept.
-Asset type: square profile avatar for ExampleBot.
-User direction: "should be simpler. jev is a simple clanker. can only compare and make choices."
-Create a very simple, funny, slightly dumb-looking tin-can robot mascot. Flat 2D cartoon, thick dark outlines, very few shapes. A squat slightly crooked rectangular metal head, two mismatched black button eyes, a tiny straight mouth, two visible screw heads. A stubby mechanical hand with a single blunt finger pointing sideways, as if decisively choosing one of two things. Deadpan, lovable, primitive machine energy. Not cute glossy Pixar, not sophisticated, not humanlike. No judge theme.
-Head dominates the composition. Restrained three-color look: dull light gray metal, charcoal outlines, flat warm yellow background. Absolutely minimal detail, no gradients, no textures, no shading beyond one simple flat shape. Centered square avatar, circular-crop safe, highly readable at tiny sizes. One robot only. No text, letters, logos, numbers, gavel, wig, robes, clothing, extra objects, symbols, or decorative background.
