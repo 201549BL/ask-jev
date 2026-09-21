@@ -54,3 +54,16 @@ it('rejects a type name substituted for the resolved question', async () => {
   const raw = response(); raw.choices[0].message.content = JSON.stringify({ ...prepared, question: 'choice' });
   await expect(new Models(cfg, async () => raw).prepare(context(), false)).rejects.toMatchObject({ code: 'preparation_question' });
 });
+
+it('uses the GLM 5.3 Flash route and its own rates', async () => {
+  const newer = config({ GATEWAY_ACCOUNT_ID: 'test-account', PREPARATION_MODEL: '@cf/zai-org/glm-5.3-flash' });
+  const fetcher = vi.fn<Fetch>(async (url) => {
+    expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/test-account/ai/run/@cf/zai-org/glm-5.3-flash');
+    return Response.json({ success: true, result: response() });
+  });
+  const model = new Models(newer, restRunner(newer, 'fixture-token', fetcher));
+  const actual = await model.prepare(context(), false);
+  expect(actual.value).toEqual(prepared);
+  expect(actual.cost).toBe(263);
+  expect(model.preparationEstimate(context())).toBeGreaterThan(new Models(cfg, async () => response()).preparationEstimate(context()));
+});

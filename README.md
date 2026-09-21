@@ -61,9 +61,9 @@ The local D1/Worker harness uses published Miniflare/workerd and its supported `
 
 ## Live model preview
 
-Both models use the authenticated Cloudflare AI Gateway. Configure the gateway’s Workers AI billing setting to Unified billing if GLM should use prepaid gateway credits. No OpenAI key, TypeSafe key, custom provider, or `CF_AIG_TOKEN` is required. Production uses the Worker `AI` binding. Luna is the default (`openai/gpt-5.6-luna`); GLM is available as `@cf/zai-org/glm-4.7-flash`; Jev uses `typesafe/jev`, which Cloudflare currently maps to `jev-latest`. The actual Jev version returned is retained with the result.
+Both models use the authenticated Cloudflare AI Gateway. Configure the gateway’s Workers AI billing setting to Unified billing if GLM should use prepaid gateway credits. No OpenAI key, TypeSafe key, custom provider, or `CF_AIG_TOKEN` is required. Production uses the Worker `AI` binding. Luna is the default (`openai/gpt-5.6-luna`); GLM is available as `@cf/zai-org/glm-5.3-flash` and `@cf/zai-org/glm-4.7-flash`; Jev uses `typesafe/jev`, which Cloudflare currently maps to `jev-latest`. The actual Jev version returned is retained with the result.
 
-GLM uses schema-constrained chat output with thinking disabled, an 8192-token output cap, and `store=false`. Luna remains the default. Gemini (`google/gemini-2.5-flash-lite`) is also available; there is no automatic fallback. Try GLM without changing deployment settings with `PREPARATION_MODEL=@cf/zai-org/glm-4.7-flash npm run preview:live`. This uses synthetic context and never posts to X.
+GLM uses schema-constrained chat output with thinking disabled, an 8192-token output cap, and `store=false`. Luna remains the default. Gemini (`google/gemini-2.5-flash-lite`) is also available; there is no automatic fallback. Try GLM without changing deployment settings with `PREPARATION_MODEL=@cf/zai-org/glm-5.3-flash npm run preview:live`. This uses synthetic context and never posts to X.
 
 The live CLI reads deployment variables from `wrangler.jsonc`, local overrides from `.dev.vars`, and then process-environment overrides. It uses `CLOUDFLARE_API_TOKEN` with Account > Workers AI > Read if supplied; otherwise it securely captures the existing Wrangler login token into memory. It never prints or saves that token.
 

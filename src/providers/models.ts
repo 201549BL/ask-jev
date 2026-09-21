@@ -81,6 +81,7 @@ function canonicalQuestionTypes(raw: unknown): unknown {
 export class Models {
   constructor(private cfg: Config, private run: RunModel, private fetcher: Fetch = fetch) {}
   private preparationRates() {
+    if (this.cfg.preparationModel === '@cf/zai-org/glm-5.3-flash') return { input: this.cfg.rates.glm53InputPerMillion, output: this.cfg.rates.glm53OutputPerMillion };
     if (this.cfg.preparationModel === '@cf/zai-org/glm-4.7-flash') return { input: this.cfg.rates.glmInputPerMillion, output: this.cfg.rates.glmOutputPerMillion };
     return this.cfg.preparationModel === 'openai/gpt-5.6-luna'
       ? { input: this.cfg.rates.lunaInputPerMillion, output: this.cfg.rates.lunaOutputPerMillion }
@@ -131,10 +132,11 @@ export class Models {
     }) });
     const instructions = preparationInstructions + (this.cfg.interpretImages ? '' : '\nTEXT-ONLY MODE: No images have been supplied or interpreted. Attachment metadata and URLs are not visual evidence. Return imageDescriptions=[]. Evaluate only the supplied text. Never invent image contents or descriptions. If the user identifies a proposition or alternatives (for example, "Is the blue bar taller than the red bar?"), pass that question to Jev with the image limitation recorded even though visual evidence is unavailable. If the request requires extracting unidentified image content, such as listing objects visible in an unseen screenshot, it cannot be represented faithfully; set evaluable=false and questions=[]. Text discussing an attached image is evidence of what was said, not proof of the image contents.');
     let text: string, usage: { input: number; output: number } | undefined, lunaCost: number | undefined;
-    if (this.cfg.preparationModel === '@cf/zai-org/glm-4.7-flash') {
+    if (this.cfg.preparationModel === '@cf/zai-org/glm-4.7-flash' || this.cfg.preparationModel === '@cf/zai-org/glm-5.3-flash') {
       const messages = [{ role: 'system', content: instructions + '\nThe top-level question field must contain the full resolved question in natural language, such as "Should the team make no-meeting Fridays permanent?". Never put a type name such as choice, score, or noul in question. Resolve pronouns in both question and evaluation instructions.' }, { role: 'user', content: parts.map(p => 'text' in p ? p.text : '').join('\n') }];
       // UTF-8 bytes conservatively bound input tokens, including schema and framing.
-      if (bytes(messages) + bytes(lunaJsonSchema) + 8192 + 4096 > 131072) throw new Fault('preparation_context_limit');
+      const contextLimit = this.cfg.preparationModel === '@cf/zai-org/glm-5.3-flash' ? 1310720 : 131072;
+      if (bytes(messages) + bytes(lunaJsonSchema) + 8192 + 4096 > contextLimit) throw new Fault('preparation_context_limit');
       const response = glmResponse.parse(await this.run(this.cfg.preparationModel, {
         messages, response_format: { type: 'json_schema', json_schema: { name: 'jev_preparation', strict: true, schema: lunaJsonSchema } },
         chat_template_kwargs: { enable_thinking: false }, temperature: 0, max_completion_tokens: 8192, stream: false, store: false,
