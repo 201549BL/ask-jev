@@ -102,7 +102,7 @@ Rates, limitations, and checked official sources are in [provider-contracts.md](
 
 Follow [deployment.md](docs/deployment.md) to configure your own deployment. Keep deployment records, live conversation logs, and evaluation outputs in ignored `.private/` files.
 
-The requirements and original rationale remain in [spec.md](docs/spec.md) and [design.md](docs/design.md).
+Architectural rationale is in [design.md](docs/design.md). Tracked documentation is limited to reusable developer guidance; raw results and dated run reports stay in ignored `.private/` and are read only for a requested investigation.
 
 Jev uses the conversation to understand the question and can apply relevant general knowledge from its training. Sparse, silly, and subjective questions still get a judgment when a subject or candidates are identifiable. It does not browse or claim to verify current facts, and must not invent missing thread or image details.
 
