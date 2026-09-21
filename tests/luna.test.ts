@@ -7,7 +7,7 @@ import type { Fetch } from '../src/providers/http';
 import prepared from './fixtures/prepared.json';
 import conversation from './fixtures/ai-slop-context.json';
 
-const cfg = config({ GATEWAY_ACCOUNT_ID: 'test-account' });
+const cfg = config({ GATEWAY_ACCOUNT_ID: 'test-account', PREPARATION_MODEL: 'openai/gpt-5.6-luna' });
 const context = (): Context => ({ ...structuredClone(conversation), posts: conversation.posts.map(post => postSchema.parse(post)) });
 function response(value: unknown = prepared) {
   return { status: 'completed', error: null, output: [

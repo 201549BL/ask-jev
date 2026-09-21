@@ -25,14 +25,16 @@ export function bindingRunner(cfg: Config, ai: ModelBinding): RunModel {
 export function restRunner(cfg: Config, token: string, fetcher: Fetch = fetch): RunModel {
   return async (model, input) => {
     if (!token || cfg.gatewayAccount === 'unconfigured') throw new Fault('credentials');
-    const raw = await requestJson(fetcher, `https://api.cloudflare.com/client/v4/accounts/${cfg.gatewayAccount}/ai/run`, {
+    const workersModel = model.startsWith('@cf/');
+    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${cfg.gatewayAccount}/ai/run${workersModel ? '/' + model : ''}`;
+    const raw = await requestJson(fetcher, endpoint, {
       method: 'POST',
       headers: {
         authorization: `Bearer ${token}`, 'content-type': 'application/json',
         'cf-aig-gateway-id': cfg.gatewayId, 'cf-aig-skip-cache': 'true', 'cf-aig-collect-log': 'false',
         'cf-aig-max-attempts': '1',
       },
-      body: JSON.stringify({ model, input }),
+      body: JSON.stringify(workersModel ? input : { model, input }),
     });
     // Cloudflare account responses may wrap the provider result. Never treat a
     // failed envelope as model output or fall back to a direct provider request.

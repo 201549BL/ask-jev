@@ -35,7 +35,7 @@ The included conversation contains a sibling branch and a later reply; neither r
 | --- | --- |
 | `npm run dashboard` | Private read-only dashboard at `http://127.0.0.1:4317` |
 | `npm run preview` | Offline invocation-to-reply fixture preview |
-| `npm run preview:live` | Paid Luna and Jev calls using fixture conversation; never posts to X |
+| `npm run preview:live` | Paid preparation and Jev calls using fixture conversation; never posts to X |
 | `npm run x:authorize` | Local OAuth connection for the bot; saves limited-scope tokens without posting |
 | `npm run x:deploy-secrets` | Prepare an owner-only deployment secrets file, including token-renewal credentials |
 | `npm test` | Behavioral, provider contract, webhook, D1 concurrency, and Worker runtime tests |
@@ -61,9 +61,9 @@ The local D1/Worker harness uses published Miniflare/workerd and its supported `
 
 ## Live model preview
 
-Both models use **Cloudflare Unified Billing** through the authenticated `ask-jev` gateway. No OpenAI key, TypeSafe key, custom provider, or `CF_AIG_TOKEN` is required. Production uses the Worker `AI` binding. Luna uses `openai/gpt-5.6-luna`; Jev uses `typesafe/jev`, which Cloudflare currently maps to `jev-latest`. The actual Jev version returned is retained with the result.
+Both models use the authenticated Cloudflare AI Gateway. Configure the gateway’s Workers AI billing setting to Unified billing if GLM should use prepaid gateway credits. No OpenAI key, TypeSafe key, custom provider, or `CF_AIG_TOKEN` is required. Production uses the Worker `AI` binding. Luna is the default (`openai/gpt-5.6-luna`); GLM is available as `@cf/zai-org/glm-4.7-flash`; Jev uses `typesafe/jev`, which Cloudflare currently maps to `jev-latest`. The actual Jev version returned is retained with the result.
 
-Luna uses the native Responses contract with strict JSON output, `reasoning.effort=none`, and `store=false`. The previous `google/gemini-2.5-flash-lite` adapter remains available as an explicit `PREPARATION_MODEL` rollback; there is no automatic model fallback.
+GLM uses schema-constrained chat output with thinking disabled, an 8192-token output cap, and `store=false`. Luna remains the default. Gemini (`google/gemini-2.5-flash-lite`) is also available; there is no automatic fallback. Try GLM without changing deployment settings with `PREPARATION_MODEL=@cf/zai-org/glm-4.7-flash npm run preview:live`. This uses synthetic context and never posts to X.
 
 The live CLI reads deployment variables from `wrangler.jsonc`, local overrides from `.dev.vars`, and then process-environment overrides. It uses `CLOUDFLARE_API_TOKEN` with Account > Workers AI > Read if supplied; otherwise it securely captures the existing Wrangler login token into memory. It never prints or saves that token.
 
@@ -75,7 +75,7 @@ npm run preview:live
 
 `GATEWAY_ACCOUNT_ID`, `GATEWAY_ID`, `PREPARATION_MODEL`, `RATES_JSON`, `MODEL_FEE_BPS`, and the budget settings are optional overrides. Keep the gateway free of default-alias provider keys so requests use Cloudflare credits. Configure it as described in [deployment.md](docs/deployment.md).
 
-This command reserves spending in a persistent local ledger at `.wrangler/live-preview`, retries bounded transient failures, and calls Luna and Jev through AI Gateway. X reads remain fixtures and posting is forcibly disabled. Do not delete the ledger to bypass the monthly limit. Local previews and deployed D1 have separate ledgers; divide the shared $50 experiment budget between them when using both.
+This command reserves spending in a persistent local ledger at `.wrangler/live-preview`, retries bounded transient failures, and calls the preparation model and Jev through AI Gateway. X reads remain fixtures and posting is forcibly disabled. Do not delete the ledger to bypass the monthly limit. Local previews and deployed D1 have separate ledgers; divide the shared $50 experiment budget between them when using both.
 
 ## Architecture and behavior
 
@@ -88,9 +88,9 @@ This command reserves spending in a persistent local ledger at `.wrangler/live-p
 - `src/worker.ts` exposes HTTP, queue, and recovery-sweep handlers. The five-minute cron recovers durable work; X webhooks are the primary trigger.
 - `migrations/0001_initial.sql` stores invocation progress, write intent, reply IDs, monthly allocations, and individual paid attempts.
 
-`PUBLIC_ACCESS_ENABLED=true` accepts requests from everyone; setting it to `false` restores the `TEST_USER_IDS` allowlist. Missing or unrecognized values default to restricted access. The bot's own posts and unrelated activity are ignored. Direct ancestors are fetched individually, without searching conversation branches or expanding linked posts. Authors are preserved by stable X IDs; no extra paid user lookup is required. Missing ancestors remain visible in replies; unevaluated media remains recorded in internal context without a routine reply footer. Luna receives text only (`IMAGE_INTERPRETATION_ENABLED=false`, also the default). Photos are not downloaded or interpreted, and identifiable image-dependent propositions may still reach Jev with the missing-image limitation, but preparation must not invent image contents. Requests to extract unidentified content from unseen media cannot be represented faithfully. Attachment metadata is retained internally to track unevaluated media. Optional image interpretation remains available only with the Gemini adapter; Luna rejects an enabled image flag. videos and other media are not evaluated.
+`PUBLIC_ACCESS_ENABLED=true` accepts requests from everyone; setting it to `false` restores the `TEST_USER_IDS` allowlist. Missing or unrecognized values default to restricted access. The bot's own posts and unrelated activity are ignored. Direct ancestors are fetched individually, without searching conversation branches or expanding linked posts. Authors are preserved by stable X IDs; no extra paid user lookup is required. Missing ancestors remain visible in replies; unevaluated media remains recorded in internal context without a routine reply footer. The preparation model receives text only (`IMAGE_INTERPRETATION_ENABLED=false`, also the default). Photos are not downloaded or interpreted, and identifiable image-dependent propositions may still reach Jev with the missing-image limitation, but preparation must not invent image contents. Requests to extract unidentified content from unseen media cannot be represented faithfully. Attachment metadata is retained internally to track unevaluated media. Optional image interpretation remains available only with the Gemini adapter; text-only models reject an enabled image flag. Videos and other media are not evaluated.
 
-Luna preserves the user's question and resolves references from the thread. Bare mentions inherit the replied-to question where possible. It defaults to a small set of substantive choices, uses scores only for explicit rating requests, and passes identifiable questions to Jev even with sparse evidence. Uncertainty appears in Jev's probability distribution.
+The preparation model preserves the user's question and resolves references from the thread. Bare mentions inherit the replied-to question where possible. It defaults to a small set of substantive choices, uses scores only for explicit rating requests, and passes identifiable questions to Jev even with sparse evidence. Uncertainty appears in Jev's probability distribution.
 
 Application code preserves the original invocation, validates the typed request and response, and formats all outcome probabilities within X's weighted character limit. Choice replies mark the selected winner; binary replies show yes and no; ratings show the normalized mean and every bucket. Oversized results use a fixed notice instead of truncation. Preparation rules live in `src/providers/models.ts`; validation and formatting live in `src/contracts.ts`.
 

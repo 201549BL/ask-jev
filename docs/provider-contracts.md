@@ -28,7 +28,11 @@ The current [official Score contract](https://docs.typesafe.ai/primitives/score)
 
 ## Preparation models and AI Gateway
 
-The active preparation model is [Cloudflare’s openai/gpt-5.6-luna](https://developers.cloudflare.com/ai/models/openai/gpt-5.6-luna/). It accepts native Responses inputs: `instructions`, text-only `input`, strict `text.format` JSON schema, `reasoning.effort=none`, `max_output_tokens=8192`, and `store=false`. No tools are supplied. The schema uses nested `anyOf` for typed question alternatives. Only completed responses containing output text are accepted; refusals, incomplete output, invalid JSON, and invented image descriptions fail before Jev. Application validation checks shape and media provenance; it cannot prove factual grounding or semantic fidelity.
+The opt-in GLM preparation adapter uses [GLM-4.7-Flash](https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/), `@cf/zai-org/glm-4.7-flash`. It uses chat messages, JSON-schema output, disabled thinking, and an 8192-token completion cap. Only a single completed `stop` choice is accepted; JSON and typed request structure are validated before Jev. Text plus schema, framing, and completion allowance must fit the conservative 131,072-token bound. Images remain disabled.
+
+The model page lists $0.0605/M input and $0.40/M output. Reservations use these rates plus the configured fee, without assuming free allocation or cache discounts. Missing usage retains the reservation. Workers AI REST uses `/ai/run/@cf/zai-org/glm-4.7-flash` with the native request body; third-party models retain `/ai/run` with `{ model, input }`. Set the gateway's Workers AI billing option to Unified billing for prepaid credits; choosing the gateway alone does not select its billing mode.
+
+The default preparation model is [Cloudflare’s openai/gpt-5.6-luna](https://developers.cloudflare.com/ai/models/openai/gpt-5.6-luna/). It accepts native Responses inputs: `instructions`, text-only `input`, strict `text.format` JSON schema, `reasoning.effort=none`, `max_output_tokens=8192`, and `store=false`. No tools are supplied. The schema uses nested `anyOf` for typed question alternatives. Only completed responses containing output text are accepted; refusals, incomplete output, invalid JSON, and invented image descriptions fail before Jev. Application validation checks shape and media provenance; it cannot prove factual grounding or semantic fidelity.
 
 The [published prices](https://developers.openai.com/api/docs/pricing) are $0.20/M ordinary input, $0.02/M cached input, $0.25/M cache writes, and $1.20/M output. Beyond 272,000 input tokens, input rates double and output rates increase by 50%. Usage reconciliation prices ordinary input, cached reads, and cache writes separately; output usage already includes any reasoning. Conservative reservations assume cache writes and apply the long-context tier when the upper bound crosses its threshold. Missing usage retains the reservation estimate. Gateway response caching is disabled, but provider prompt caching still appears in usage.
 
@@ -36,7 +40,7 @@ The previous Gemini adapter is retained as an explicit rollback without automati
 
 The rollback model is [Cloudflare's google/gemini-2.5-flash-lite](https://developers.cloudflare.com/ai/models/google/gemini-2.5-flash-lite/). The catalog accepts native `systemInstruction`, `contents` (including inline image data), and `generationConfig`; output retains Gemini's candidates and usage metadata. Structured output uses `responseMimeType`, `responseJsonSchema`, an 8192-token output ceiling, and disabled thinking. No research tools or grounding are enabled. Runtime validation checks structural and media invariants; question fidelity depends on model quality.
 
-Both models share the [Worker AI binding](https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/), with the explicit gateway ID, caching skipped, payload logging disabled, and one gateway attempt. Local previews use the [account REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) with `{ model, input }` and `cf-aig-gateway-id`. Authentication uses a Cloudflare token with Workers AI Read; the deployed binding authenticates automatically. Provider keys and the old `CF_AIG_TOKEN` are not used. Failed requests never fall back to a direct provider URL.
+All model routes share the [Worker AI binding](https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/), with the explicit gateway ID, caching skipped, payload logging disabled, and one gateway attempt. Local previews use the [account REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) with the model-specific envelopes described above and `cf-aig-gateway-id`. Authentication uses a Cloudflare token with Workers AI Read; the deployed binding authenticates automatically. Provider keys and the old `CF_AIG_TOKEN` are not used. Failed requests never fall back to a direct provider URL.
 
 [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) passes provider token pricing through without markup and charges a 5% fee on credit purchases. Model reservations and observed-cost reconciliation include this fee (`MODEL_FEE_BPS=500`). A default-alias provider key stored in the gateway would take precedence, so the dedicated gateway must have none for OpenAI, Gemini, or TypeSafe. The separate Workers AI billing selector applies to `@cf/` models.
 
@@ -58,6 +62,8 @@ D1's [transactional batch API](https://developers.cloudflare.com/d1/worker-api/d
   "xWriteUrl": 200000,
   "geminiInputPerMillion": 100000,
   "geminiOutputPerMillion": 400000,
+  "glmInputPerMillion": 60500,
+  "glmOutputPerMillion": 400000,
   "lunaInputPerMillion": 200000,
   "lunaCachedInputPerMillion": 20000,
   "lunaCacheWritePerMillion": 250000,
