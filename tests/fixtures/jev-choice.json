@@ -1,0 +1,5 @@
+{
+  "model": "jev-1.13.0",
+  "answers": { "judgment": { "type": "choice", "choice": "alice", "confidence": 0.63, "probabilities": { "alice": 0.88, "bob": 0.02, "partial": 0.06, "insufficient": 0.04 } } },
+  "usage": { "input_tokens": 1250, "output_tokens": 70 }
+}

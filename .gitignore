@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+.DS_Store
+
+# Private deployment settings and operational records
+/wrangler.jsonc
+/.private/
+/docs/evals/
+/docs/live-validation.md
+/docs/x-policy-clarification.md

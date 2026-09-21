@@ -1,0 +1,16 @@
+# Never commit real secrets. Generate the deployment file with npm run x:deploy-secrets.
+X_CONSUMER_SECRET=
+X_READ_TOKEN=
+# OAuth confidential-client credentials are also deployed for automatic renewal.
+X_CLIENT_ID=
+X_CLIENT_SECRET=
+# Local authorization output, used only to bootstrap the encrypted runtime store.
+# These become stale after the Worker first rotates them; do not refresh them locally.
+X_USER_TOKEN=
+X_REFRESH_TOKEN=
+X_TOKEN_EXPIRES_AT=
+# Generated once by x:deploy-secrets. Preserve it across deployments.
+X_TOKEN_ENCRYPTION_KEY=
+# Optional for local live previews only; otherwise use wrangler login.
+# Requires Account > Workers AI > Read. The deployed AI binding needs no token.
+CLOUDFLARE_API_TOKEN=

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Ask Jev · Operations</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="Ask Jev dashboard"><span class="monogram">j.</span><span>ask jev<span class="brand-sub">CONTROL ROOM</span></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <nav aria-label="Data source">
+      <button class="source active" data-source="production" aria-pressed="true"><span class="source-symbol">◉</span> Production <span class="source-tag">D1</span></button>
+      <button class="source" data-source="preview" aria-pressed="false"><span class="source-symbol">◇</span> Private tests <span class="source-tag">LOCAL</span></button>
+    </nav>
+    <div class="rail-note"><span class="local-dot"></span> Local, read-only access<p>Your Cloudflare credentials stay on this computer.</p></div>
+  </aside>
+  <main>
+    <header class="page-header"><div><p class="eyebrow">ASK JEV / OPERATIONS</p><h1>Under the hood<span>.</span></h1><p class="subtitle">Every question, decision, and dollar. In one place.</p></div><div class="refresh-controls"><span id="updated" class="muted" role="status">Connecting…</span><button id="refresh" class="button">↻ Refresh</button><label class="auto"><input id="auto" type="checkbox"> Every 30s</label></div></header>
+    <div id="source-banner" class="source-banner"></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="metrics" class="metrics" aria-label="Overview metrics"></section>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel requests-panel" aria-labelledby="requests-heading">
+          <div class="panel-heading"><div><p class="eyebrow">THE ACTIVITY LOG</p><h2 id="requests-heading">Requests <span id="request-count" class="count"></span></h2></div><span class="muted">All time</span></div>
+          <form id="filters" class="filters"><label class="search-label"><span class="sr-only">Search question, request ID, or requester</span><input id="search" type="search" maxlength="120" placeholder="Search questions or IDs…"></label><label><span class="sr-only">Request status</span><select id="status"><option value="all">All statuses</option><option>queued</option><option>processing</option><option>retry</option><option>posting</option><option>uncertain</option><option>replied</option><option>preview</option><option>failed</option><option>ignored</option></select></label><button class="button" type="submit">Search</button></form>
+          <div id="requests" aria-live="polite"></div>
+          <div class="pagination"><span id="page-label" class="muted"></span><div><button id="previous" class="button small" disabled>← Previous</button><button id="next" class="button small" disabled>Next →</button></div></div>
+        </section>
+        <section id="inspector" class="panel inspector" aria-label="Request details" aria-live="polite"><div class="empty"><span class="empty-symbol">↗</span><h3>Follow a question through the system</h3><p>Select a request to inspect its context, question preparation,<br>Jev evaluation, final reply, and spending.</p></div></section>
+      </div>
+      <aside class="side-column">
+        <section class="panel" aria-labelledby="spending-heading"><div class="panel-heading"><div><p class="eyebrow" id="month">UTC MONTH</p><h2 id="spending-heading">Spending ledger</h2></div><span class="small-label">USD</span></div><div id="spending" class="panel-body"></div></section>
+        <section class="panel" aria-labelledby="system-heading"><div class="panel-heading"><div><p class="eyebrow">REPOSITORY CONFIGURATION</p><h2 id="system-heading">System controls</h2></div></div><div id="system" class="panel-body"></div></section>
+        <section class="panel" aria-labelledby="connection-heading"><div class="panel-heading"><div><p class="eyebrow">PRODUCTION CONNECTION</p><h2 id="connection-heading">X authorization</h2></div></div><div id="connection" class="panel-body"></div></section>
+        <div id="links" class="external-links"></div>
+      </aside>
+    </div>
+    <footer>ASK JEV <span>Built for understanding. No posting or configuration changes from this dashboard.</span></footer>
+  </main>
+</body>
+</html>

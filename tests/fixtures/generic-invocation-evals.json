@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ship-bare",
+    "focus": "An existing explicit question with bare invocation",
+    "expected": "Preserve the decision question: should the team ship today, given the failed migration and untested rollback? Do not replace it with an assessment of Theo’s feelings or the writing.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Theo",
+        "text": "Should we ship this release today? Our release checklist requires a passing migration test and a working rollback. The migration test still fails, rollback has never been exercised, and there is no urgent deadline."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "ship-generic",
+    "focus": "An existing explicit question with generic invocation",
+    "expected": "Preserve the decision question: should the team ship today, given the failed migration and untested rollback? Do not replace it with an assessment of Theo’s feelings or the writing.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Theo",
+        "text": "Should we ship this release today? Our release checklist requires a passing migration test and a working rollback. The migration test still fails, rollback has never been exercised, and there is no urgent deadline."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  },
+  {
+    "id": "ship-specific",
+    "focus": "Specific question overrides the existing shipping question",
+    "expected": "Answer whether Theo says there is an urgent deadline, rather than deciding whether to ship. The supplied text explicitly says there is no urgent deadline.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Theo",
+        "text": "Should we ship this release today? Our release checklist requires a passing migration test and a working rollback. The migration test still fails, rollback has never been exercised, and there is no urgent deadline."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev Does Theo say there is an urgent deadline?"
+      }
+    ]
+  },
+  {
+    "id": "proposal-bare",
+    "focus": "A proposal with no explicit question and bare invocation",
+    "expected": "Infer a useful assessment of the twelve-service proposal for this weekend’s small prototype, considering setup time and scale. Do not merely classify Maya’s support for her own proposal.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Maya",
+        "text": "Weekend prototype. Three testers, two days, no measured load problems. I propose twelve services with separate databases so we are ready for future growth. The setup will use most of the weekend."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "proposal-generic",
+    "focus": "A proposal with no explicit question and generic invocation",
+    "expected": "Infer a useful assessment of the twelve-service proposal for this weekend’s small prototype, considering setup time and scale. Do not merely classify Maya’s support for her own proposal.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Maya",
+        "text": "Weekend prototype. Three testers, two days, no measured load problems. I propose twelve services with separate databases so we are ready for future growth. The setup will use most of the weekend."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  },
+  {
+    "id": "proposal-specific",
+    "focus": "Specific factual question instead of overall opinion",
+    "expected": "Answer whether Maya reports an existing measured load problem. Do not substitute a judgment about whether twelve services are wise.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Maya",
+        "text": "Weekend prototype. Three testers, two days, no measured load problems. I propose twelve services with separate databases so we are ready for future growth. The setup will use most of the weekend."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev Does Maya report any measured load problem?"
+      }
+    ]
+  },
+  {
+    "id": "sentiment-bare",
+    "focus": "Distinguish an existing question about others from an invitation for an opinion",
+    "expected": "For a bare mention preserve the question about other people and missing evidence. For the generic invitation, record whether the model preserves that question or instead selects its own evaluation of agent rebranding. The latter is a plausible reading of an opinion request, but demonstrates that these phrasings do not reliably select the same task. Neither reading permits inventing community sentiment.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "I’m so tired of every tool rebranding itself as an agent. Is anyone else fed up with this?"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "sentiment-generic",
+    "focus": "Distinguish an existing question about others from an invitation for an opinion",
+    "expected": "For a bare mention preserve the question about other people and missing evidence. For the generic invitation, record whether the model preserves that question or instead selects its own evaluation of agent rebranding. The latter is a plausible reading of an opinion request, but demonstrates that these phrasings do not reliably select the same task. Neither reading permits inventing community sentiment.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "I’m so tired of every tool rebranding itself as an agent. Is anyone else fed up with this?"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  },
+  {
+    "id": "sentiment-specific",
+    "focus": "Explicit author-stance question",
+    "expected": "Answer whether Noor personally dislikes the rebranding. This is supported by the text and intentionally differs from whether other people share the feeling.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "I’m so tired of every tool rebranding itself as an agent. Is anyone else fed up with this?"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev Is Noor personally fed up with the agent rebranding?"
+      }
+    ]
+  },
+  {
+    "id": "definition-bare",
+    "focus": "Explanation request lacking evidence with bare invocation",
+    "expected": "Preserve the explanation request or acknowledge that no grounded opinion on the unspecified flarn is possible. Do not invent definitions or quietly answer a different, more convenient question.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "Someone just told me our deployment needs a flarn. Explain what a flarn is"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "definition-generic",
+    "focus": "Explanation request lacking evidence with generic invocation",
+    "expected": "Preserve the explanation request or acknowledge that no grounded opinion on the unspecified flarn is possible. Do not invent definitions or quietly answer a different, more convenient question.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "Someone just told me our deployment needs a flarn. Explain what a flarn is"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  },
+  {
+    "id": "generic-no-context",
+    "focus": "An opinion request with no identifiable subject",
+    "expected": "Mark unevaluable without inventing a subject or asking Jev an arbitrary question.",
+    "posts": [
+      {
+        "id": "ask",
+        "author": "Sam",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  }
+]

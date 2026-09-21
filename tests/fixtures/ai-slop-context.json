@@ -1,0 +1,47 @@
+{
+  "posts": [
+    {
+      "id": "8002",
+      "authorId": "10",
+      "author": "Alex",
+      "text": "Could we build a virtual workshop where software agents share projects?",
+      "createdAt": "2026-01-01T10:00:00.000Z",
+      "mentions": [],
+      "media": [
+        {
+          "key": "synthetic-workshop",
+          "type": "photo",
+          "url": "https://example.com/workshop.png"
+        }
+      ]
+    },
+    {
+      "id": "8001",
+      "authorId": "20",
+      "author": "Blair",
+      "text": "@Alex Shared workshops could unlock productive collaboration. Shared projects and useful notes would make visits worthwhile.",
+      "createdAt": "2026-01-01T10:01:00.000Z",
+      "parentId": "8002",
+      "replyToUserId": "10",
+      "mentions": [
+        "10"
+      ],
+      "media": []
+    },
+    {
+      "id": "synthetic-invocation",
+      "authorId": "30",
+      "author": "Requester",
+      "text": "@ExampleBot is this ai slop",
+      "createdAt": "2026-01-01T10:02:00.000Z",
+      "parentId": "8001",
+      "mentions": [
+        "900"
+      ],
+      "media": []
+    }
+  ],
+  "complete": true,
+  "missing": [],
+  "limitations": []
+}

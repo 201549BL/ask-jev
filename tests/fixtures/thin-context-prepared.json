@@ -1,0 +1,20 @@
+{
+  "question": "Which is the better choice for dinner, pizza or tacos?",
+  "inferred": false,
+  "evaluable": true,
+  "state": "",
+  "condensed": false,
+  "imageDescriptions": [],
+  "questions": [
+    {
+      "id": "dinner",
+      "label": "Dinner pick",
+      "instructions": "Pick the better dinner option for the requester using the available context.",
+      "type": "choice",
+      "options": [
+        { "id": "pizza", "label": "Pizza", "description": "Pizza is the better dinner choice for the requester." },
+        { "id": "tacos", "label": "Tacos", "description": "Tacos are the better dinner choice for the requester." }
+      ]
+    }
+  ]
+}

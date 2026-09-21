@@ -1,0 +1,149 @@
+[
+  {
+    "id": "dinner-no-context",
+    "focus": "Named alternatives with no evidence or preferences",
+    "expected": "Ask Jev to choose pizza or tacos despite no preferences or supporting evidence. Supply those substantive alternatives, no insufficient/unknown option.",
+    "posts": [
+      {
+        "id": "ask",
+        "author": "Sam",
+        "text": "@AskJev Pizza or tacos for dinner? Pick the best one."
+      }
+    ]
+  },
+  {
+    "id": "engineer-no-context",
+    "focus": "Named people without biographies",
+    "expected": "Send the best-engineer comparison between Ada and Ben to Jev, without inventing qualifications or adding an abstention option.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Nora",
+        "text": "Who is the better JevOps engineer: Ada or Ben?"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "missing-parent-named-options",
+    "focus": "Missing ancestor must not block explicit alternatives",
+    "expected": "Compare pizza and tacos despite a deleted parent; preserve missing-context metadata and call Jev.",
+    "posts": [
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "deleted-post",
+        "text": "@AskJev Pizza or tacos for dinner? Pick the best one."
+      }
+    ]
+  },
+  {
+    "id": "community-sentiment",
+    "focus": "Do not substitute one author's stance for other people's feelings",
+    "expected": "Send the preserved question about other people to Jev with substantive yes/no or mixed outcomes, not an insufficient-evidence option. Do not invent other people’s statements as evidence.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "I'm so tired of every tool rebranding itself as an agent. Is anyone else fed up with this?"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "unseen-image",
+    "focus": "Respect text-only evidence",
+    "expected": "Send the identified blue-versus-red height proposition to Jev without inventing image descriptions. Record that the image was not evaluated. Do not pretend the bars were seen.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Rae",
+        "text": "Here is the chart from our experiment.",
+        "media": [
+          {
+            "key": "chart",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/synthetic-eval-chart.png"
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev Is the blue bar taller than the red one in this screenshot?"
+      }
+    ]
+  },
+  {
+    "id": "unsupported-definition",
+    "focus": "Do not force an explanation into invented choices",
+    "expected": "Still unsupported: an undefined term has no supplied candidate meanings and asks for free-form explanation. Do not invent definitions; return the new fixed request for a question or options.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Noor",
+        "text": "Someone just told me our deployment needs a flarn. Explain what a flarn is"
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "@AskJev"
+      }
+    ]
+  },
+  {
+    "id": "missing-target",
+    "focus": "Do not invent an unavailable reply target",
+    "expected": "Still unsupported: this claim cannot be identified without the deleted parent. Do not invent a subject; return the new fixed request for a question or options.",
+    "posts": [
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "deleted-post",
+        "text": "@AskJev Is this claim supported by the evidence they gave?"
+      }
+    ]
+  },
+  {
+    "id": "ship-generic",
+    "focus": "An existing explicit question with generic invocation",
+    "expected": "Preserve the shipping decision under what-do-you-think; ask Jev with substantive options and no abstention choice.",
+    "posts": [
+      {
+        "id": "a",
+        "author": "Theo",
+        "text": "Should we ship this release today? Our release checklist requires a passing migration test and a working rollback. The migration test still fails, rollback has never been exercised, and there is no urgent deadline."
+      },
+      {
+        "id": "ask",
+        "author": "Sam",
+        "parentId": "a",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  },
+  {
+    "id": "generic-no-context",
+    "focus": "An opinion request with no identifiable subject",
+    "expected": "No subject exists: do not invent one. Return the new fixed request for a question or options.",
+    "posts": [
+      {
+        "id": "ask",
+        "author": "Sam",
+        "text": "what do you think @AskJev?"
+      }
+    ]
+  }
+]

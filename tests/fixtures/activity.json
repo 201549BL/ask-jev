@@ -1,0 +1,10 @@
+{
+  "data": {
+    "event_uuid": "event-104-mention", "event_type": "post.mention.create", "filter": { "user_id": "900" },
+    "payload": {
+      "id": "104", "author_id": "30", "text": "@AskJev Who is right for this prototype?", "created_at": "2026-09-19T10:04:00.000Z",
+      "referenced_tweets": [{ "type": "replied_to", "id": "103" }], "in_reply_to_user_id": "10",
+      "entities": { "mentions": [{ "id": "900", "username": "AskJev", "start": 0, "end": 7 }] }
+    }, "includes": {}
+  }
+}

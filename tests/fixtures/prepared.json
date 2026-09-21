@@ -1,0 +1,14 @@
+{
+  "question": "Who is right for this prototype?",
+  "inferred": false, "evaluable": true, "state": "", "condensed": false, "imageDescriptions": [],
+  "questions": [{
+    "id": "judgment", "label": "Prototype", "type": "choice",
+    "instructions": "Which position is best supported by the stated scale, deadline, and evidence?",
+    "options": [
+      { "id": "alice", "label": "Alice", "description": "A single database is appropriate for this weekend prototype at the stated scale." },
+      { "id": "bob", "label": "Bob", "description": "Twelve independent services are warranted now by the stated needs and constraints." },
+      { "id": "partial", "label": "Partial agreement", "description": "Both positions have material support and a compromise is appropriate." },
+      { "id": "insufficient", "label": "Insufficient evidence", "description": "The supplied discussion does not distinguish the positions sufficiently." }
+    ]
+  }]
+}

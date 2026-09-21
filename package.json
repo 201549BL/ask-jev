@@ -1,0 +1,38 @@
+{
+  "name": "ask-jev",
+  "version": "1.0.0",
+  "description": "An entertainment bot on X. Mention it in a conversation with any question; Jev evaluates the context and the bot posts a short, readable result.",
+  "scripts": {
+    "dashboard": "tsx scripts/dashboard.ts",
+    "dev": "wrangler dev",
+    "types": "wrangler types --config wrangler.example.jsonc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "tsx scripts/preview.ts",
+    "preview:live": "tsx scripts/preview.ts --live",
+    "x:authorize": "tsx scripts/x-authorize.ts",
+    "db:migrate": "wrangler d1 migrations apply ask-jev --local",
+    "build": "wrangler deploy --dry-run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "x:deploy-secrets": "tsx scripts/x-deploy-secrets.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "twitter-text": "^3.1.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "@types/twitter-text": "^3.1.10",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20260918.0-alpha",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1",
+    "wrangler": "^4.135.0"
+  },
+  "private": true
+}

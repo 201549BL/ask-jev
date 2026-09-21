@@ -1,0 +1,26 @@
+{
+  "state": "Completed",
+  "result": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "who_is_right": {
+        "type": "choice",
+        "choice": "alice_is_right",
+        "probabilities": {
+          "neither_is_right": 0,
+          "insufficient_evidence": 0.01,
+          "alice_is_right": 0.99,
+          "bob_is_right": 0
+        },
+        "confidence": 0.99
+      }
+    },
+    "usage": {
+      "input_tokens": 843,
+      "output_tokens": 62
+    }
+  },
+  "gatewayMetadata": {
+    "keySource": "Unified"
+  }
+}

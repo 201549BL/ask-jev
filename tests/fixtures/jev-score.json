@@ -1,0 +1,5 @@
+{
+  "model": "jev-1.13.0",
+  "answers": { "complexity": { "type": "score", "score": 1.84, "confidence": 0.78, "probabilities": { "0": 0.02, "1": 0.12, "2": 0.86 }, "legend": { "0": "Meets the stated needs with no avoidable complexity", "1": "Some complexity lacks a demonstrated benefit", "2": "Most complexity has no demonstrated benefit at this scale" } } },
+  "usage": { "input_tokens": 1000, "output_tokens": 60 }
+}
